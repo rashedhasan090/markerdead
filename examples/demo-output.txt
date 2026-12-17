@@ -1,0 +1,23 @@
+markerdead: 14 requirements, 12 with markers
+  pythons 3.10-3.15 [>=3.10 (pyproject.toml [project].requires-python)]; platforms linux-x86_64, linux-aarch64, linux-pypy, macos-arm64, macos-x86_64, windows-amd64, windows-arm64, cygwin
+pyproject.toml:7: error: [never-true] typing_extensions>=4; python_version < '3.8'
+    never installs on a supported Python (3.10-3.15); it would only match Python 2.7, 3.0, 3.1, 3.2, 3.3, 3.4, 3.5, 3.6, 3.7
+pyproject.toml:9: error: [unknown-value] pywin32>=306; sys_platform == 'windows'
+    sys_platform is never 'windows' on any real interpreter; did you mean 'win32'?
+pyproject.toml:10: error: [unknown-value] uvloop; platform_system != 'windows'
+    platform_system is never 'windows' on any real interpreter; did you mean 'Windows'?
+pyproject.toml:13: error: [extra-outside-extras] rich; extra == 'cli'
+    extra == 'cli' in deps is never true; move it to [project.optional-dependencies].cli
+pyproject.toml:14: error: [patch-in-python_version] backports.zoneinfo; python_version == '3.10.4'
+    python_version is only MAJOR.MINOR, so == '3.10.4' never matches; use python_full_version
+requirements-dev.txt:2: error: [legacy-variable] colorama; os.name == "nt"
+    'os.name' is a pre-PEP 508 name that current packaging/pip reject; use 'os_name'
+requirements-dev.txt:3: error: [never-true] pyobjc; sys_platform == "darwin" and sys_platform == "linux"
+    marker is false on every interpreter and platform (contradiction)
+pyproject.toml:11: warn: [coverage-gap] numpy
+    numpy is listed 2 times in deps with markers, but none match on Python 3.12 on every platform
+pyproject.toml:19: warn: [extra-mismatch] cupy; extra == 'cuda'
+    marker tests extra 'cuda' but the requirement lives in extra 'gpu', so it never installs with this extra
+pyproject.toml:8: info: [always-true] importlib-metadata; python_version >= '3.6'
+    marker is true everywhere this project supports; it is dead weight (often a leftover from dropped Python versions)
+7 error(s), 2 warning(s), 1 info
